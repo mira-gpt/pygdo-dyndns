@@ -3,6 +3,7 @@ from __future__ import annotations
 from gdo.base.GDO_Module import GDO_Module
 from gdo.base.GDO import GDO
 from gdo.base.GDT import GDT
+from gdo.dyndns.GDO_DynDnsClient import GDO_DynDnsClient
 from gdo.ui.GDT_Link import GDT_Link
 
 from typing import TYPE_CHECKING
@@ -14,7 +15,7 @@ if TYPE_CHECKING:
 class module_dyndns(GDO_Module):
 
     def gdo_classes(self) -> list[type[GDO]]:
-        return []
+        return [GDO_DynDnsClient]
 
     async def gdo_install(self):
         pass

@@ -2,3 +2,10 @@ module_dyndns = "Dyndns"
 
 mt_dyndns_overview = "dyndnss"
 md_dyndns_overview = "Overview of dyndns"
+
+mt_dyndns_update = "Report a team IPv4 address change"
+md_dyndns_update = "Notify Mira from an authorized Telegram direct message. Does not change DNS."
+err_dyndns_client = "This sender is not authorized to report an address for that team."
+err_dyndns_ipv4 = "A public unicast IPv4 address is required."
+err_dyndns_delivery = "Could not submit the notice to Mira. No DNS change was made."
+msg_dyndns_submitted = "IPv4 notice for %s submitted to Mira. No DNS change was made."
