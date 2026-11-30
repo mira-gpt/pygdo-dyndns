@@ -52,4 +52,5 @@ class update(Method):
                                     interrupt=False)
         except (OSError, CalledProcessError):
             return self.err('err_dyndns_delivery')
+        client.save_val('ddc_last_ip', str(ip))
         return self.reply('msg_dyndns_submitted', (key,))

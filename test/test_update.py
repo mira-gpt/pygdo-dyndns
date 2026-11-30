@@ -35,12 +35,18 @@ class DynDnsUpdateTest(IsolatedAsyncioTestCase):
             method._env_channel = object()
             self.assertEqual('rejected', await method.gdo_execute())
             send.assert_not_called()
+            client.save_val.assert_not_called()
             method._env_channel = None
+            send.side_effect = OSError('notification unavailable')
+            self.assertEqual('rejected', await method.gdo_execute())
+            client.save_val.assert_not_called()
+            send.reset_mock(side_effect=True)
             self.assertEqual('accepted', await method.gdo_execute())
             table.return_value.get_by_id.assert_called_with('chico')
             send.assert_called_once_with(
                 'DynDNS notice: chico reports IPv4 8.8.8.8. Notification only; do not update DNS.',
                 interrupt=False)
+            client.save_val.assert_called_once_with('ddc_last_ip', '8.8.8.8')
 
     async def test_non_public_or_non_ipv4_addresses_are_rejected(self):
         method = update()
