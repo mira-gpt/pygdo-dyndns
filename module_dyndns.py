@@ -4,7 +4,6 @@ from gdo.base.GDO_Module import GDO_Module
 from gdo.base.GDO import GDO
 from gdo.base.GDT import GDT
 from gdo.dyndns.GDO_DynDnsClient import GDO_DynDnsClient
-from gdo.ui.GDT_Link import GDT_Link
 
 from typing import TYPE_CHECKING
 
@@ -35,6 +34,3 @@ class module_dyndns(GDO_Module):
     def gdo_load_scripts(self, page: 'GDT_Page'):
         self.add_js('js/pygdo-dyndns.js')
         self.add_css('css/pygdo-dyndns.css')
-
-    def gdo_init_sidebar(self, page: 'GDT_Page'):
-        page._left_bar.add_field(GDT_Link().href(self.href('overview')).text('module_dyndns'))
