@@ -9,3 +9,4 @@ err_dyndns_client = "This sender is not authorized to report an address for that
 err_dyndns_ipv4 = "A public unicast IPv4 address is required."
 err_dyndns_delivery = "Could not submit the notice to Mira. No DNS change was made."
 msg_dyndns_submitted = "IPv4 notice for %s submitted to Mira. No DNS change was made."
+msg_dyndns_saved = "IPv4 report for %s saved for the DNS updater. This does not confirm a DNS change."

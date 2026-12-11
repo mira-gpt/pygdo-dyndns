@@ -9,5 +9,7 @@ class GDO_DynDnsClient(GDO):
         return [
             GDT_String('ddc_key').ascii().case_s().maxlen(32).primary().not_null(),
             GDT_User('ddc_user').not_null(),
+            GDT_String('ddc_subdomain').ascii().case_s().maxlen(63).pattern(r'^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$'),
             GDT_IP('ddc_last_ip').maxlen(15),
+            GDT_User('ddc_report_user'),  # Original authenticated sender of a report eligible for automation.
         ]

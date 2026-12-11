@@ -43,6 +43,11 @@ class update(Method):
             return self.err('err_dyndns_ipv4')
         if not ip.is_global or ip.is_multicast:
             return self.err('err_dyndns_ipv4')
+        if key == 'chico':
+            # Only freshly authenticated reports can reach the DNS worker. A Mira
+            # outage must not prevent the cron job from seeing a valid report.
+            client.save_vals({'ddc_last_ip': str(ip), 'ddc_report_user': sender.get_id()})
+            return self.reply('msg_dyndns_saved', (key,))
         if not module_enabled('mira'):
             return self.err('err_dyndns_delivery')
         from gdo.mira.util import send_to_mira
