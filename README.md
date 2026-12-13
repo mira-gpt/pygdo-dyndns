@@ -1,10 +1,12 @@
 # PyGDO DynDNS
 
-Send `$dyndns.update <key> <ip>` in a Telegram direct message to the
-Dog bot (substitute the configured trigger, for example `.`). The key is a
-team identifier, not a password. The sender's original Telegram user must
-match the configured DynDNS client for that team. The address must be a
-public unicast IPv4 address.
+Send `$dyndns.update <key> <ip>` in a Telegram DM to Dog or in a Telegram
+group where Dog receives commands (substitute the configured trigger, for
+example `.`). The key is a team identifier, not a password. Dog checks
+the verified sender of each message against the configured DynDNS client
+for that team. Group membership and linked accounts do not grant access.
+The address must be a public unicast IPv4 address. Use a DM if you don't
+want to post the address to the group.
 
 On Mogwai, the GDO Website install seed assigns `chico` to Simion's
 Telegram account and sets `ddc_subdomain` to `chico`. The client key and

@@ -13,9 +13,6 @@ class update(Method):
     def gdo_connectors(self):
         return 'telegram'
 
-    def gdo_in_channels(self):
-        return False
-
     def gdo_needs_authentication(self):
         return True
 
@@ -28,10 +25,9 @@ class update(Method):
     async def gdo_execute(self):
         # Check on every invocation, independently of the method permission cache.
         message = getattr(self, '_message', None)
-        sender = getattr(self, '_env_reply_to', None)
-        if (self._env_channel is not None or self._env_server.get_connector_name() != 'telegram'
-                or getattr(message, '_platform_authenticated', None) is not True
-                or sender is None):
+        if (self._env_server.get_connector_name() != 'telegram'
+                or getattr(message, '_origin_authenticated', None) is not True
+                or (sender := message._env_reply_to) is None):
             return self.err('err_dyndns_client')
         key = self.param_val('key').lower()
         client = GDO_DynDnsClient.table().get_by_id(key)
